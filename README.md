@@ -130,3 +130,8 @@ La salida se genera en formato NDJSON, una línea JSON por snapshot, que puede s
 
 - Chazelle, B. (2000). *The Soft Heap: An Approximate Priority Queue with Optimal Error Rate*. Journal of the ACM, 47(6), 1012–1027.
 - Kaplan, H. & Zwick, U. (2009). *A simpler implementation and analysis of Chazelle's Soft Heaps*. Proceedings of the 19th Annual ACM-SIAM Symposium on Discrete Algorithms (SODA), 477–485.
+
+
+## Link del Drive:
+
+https://drive.google.com/file/d/16lQAjQHzLrVYjpx_-UKOJv2WRZWo7FV5/view?usp=sharing
