@@ -1,19 +1,3 @@
-/*
- * =============================================================================
- *  main.cpp - Ejemplos demostrativos del Soft Heap
- * =============================================================================
- *  Cada ejemplo resalta un aspecto único del soft heap:
- *
- *    1. Estructura del arbol       → cómo insert + link construyen árboles binarios
- *    2. Mecanismo de corrupcion    → double sift: ckey sube y corrompe items previos
- *    3. Operacion Meld             → fusión de dos heaps con intercalado por rango
- *    4. Tasa de corrupcion acotada → garantía ε·n: a menor ε, menos corrupción
- *    5. Ordenamiento aproximado    → efecto práctico: extracción "casi" ordenada
- *
- *  Salida: NDJSON (una línea JSON por snapshot) para visualize.py
- * =============================================================================
- */
-
 #include "SoftHeap.h"
 #include "Snapshot.h"
 #include <iostream>
@@ -25,16 +9,8 @@ using namespace std;
 int main() {
     vector<string> log;
 
-    // ================================================================
     //  EJEMPLO 1: Estructura del árbol (ε = 0.03125, T = 5)
-    // ================================================================
-    //  Con T = 5 los nodos de rango ≤ 5 hacen solo UNA ronda de sift,
-    //  por lo que los hijos se preservan en el árbol y podemos ver
-    //  la estructura jerárquica completa con todos los nodos.
-    //
-    //  Se insertan 8 elementos para crear árboles de rango 0 → 3.
-    //  El observador captura la estructura ANTES y DESPUÉS de cada
-    //  link y sift para que ningún nodo intermedio se pierda.
+
     {
         Node::resetIds(); Item::resetIds();
         SoftHeap sh(0.03125); // T = ceil(log2(32)) = 5
@@ -119,13 +95,8 @@ int main() {
         }
     }
 
-    // ================================================================
     //  EJEMPLO 2: Mecanismo de corrupción (ε = 0.25, T = 2)
-    // ================================================================
-    //  Con T = 2, los nodos de rango > 2 hacen double sift.
-    //  Insertamos 8 claves para llegar a rango 3 y observar
-    //  EXACTAMENTE cómo el double sift incrementa ckey y
-    //  corrompe los items de la primera ronda.
+
     {
         Node::resetIds(); Item::resetIds();
         SoftHeap sh(0.25); // T = 2
@@ -201,12 +172,8 @@ int main() {
         snap.capture(sh, "Estado final tras 4 extracciones.");
     }
 
-    // ================================================================
     //  EJEMPLO 3: Operación Meld (ε = 0.125, T = 3)
-    // ================================================================
-    //  Dos heaps independientes se fusionan. Meld intercala las
-    //  listas de raíces por rango y luego combina árboles del
-    //  mismo rango con link.
+    
     {
         Node::resetIds(); Item::resetIds();
         SoftHeap sh1(0.125); // T = 3
@@ -275,12 +242,8 @@ int main() {
         snap.capture(sh1, "Heap vacio tras extraer todos los elementos.");
     }
 
-    // ================================================================
     //  EJEMPLO 4: Tasa de corrupción acotada (ε = 0.1, T = 4)
-    // ================================================================
-    //  Con T = 4, solo nodos de rango > 4 hacen double sift.
-    //  Se insertan 16 elementos (rango máx ~4) y se verifica
-    //  que la tasa de corrupción se mantiene ≤ ε = 10%.
+    
     {
         Node::resetIds(); Item::resetIds();
         SoftHeap sh(0.1); // T = ceil(log2(10)) = 4
@@ -328,12 +291,8 @@ int main() {
         snap.capture(sh, "Tras 8 extracciones. Estructura restante.");
     }
 
-    // ================================================================
     //  EJEMPLO 5: Ordenamiento aproximado (ε = 0.2, T = 3)
-    // ================================================================
-    //  Se insertan 10 elementos y se extraen todos con deleteMin.
-    //  El orden es "casi" correcto: los corrompidos (*) salen
-    //  fuera de orden. Un heap clásico daría orden perfecto.
+
     {
         Node::resetIds(); Item::resetIds();
         SoftHeap sh(0.2); // T = ceil(log2(5)) = 3
@@ -374,12 +333,8 @@ int main() {
         snap.capture(sh, order);
     }
 
-    // ================================================================
     //  EJEMPLO 6: Minimalista paso a paso (ε = 0.5, T = 1)
-    // ================================================================
-    // Con T=1, cualquier nodo con rango > 1 hará double sift.
-    // Solo insertaremos 4 elementos para forzar la creación de un nodo
-    // de rango 2 y ver la corrupción en acción rápidamente.
+
     {
         Node::resetIds(); Item::resetIds();
         SoftHeap sh(0.5); // T = 1
@@ -407,9 +362,7 @@ int main() {
         snap.capture(sh, desc, "deletemin");
     }
 
-    // ================================================================
     //  EJEMPLO 7: Prim paso a paso con Grafo Pequeño (ε = 0.5)
-    // ================================================================
     {
         Node::resetIds(); Item::resetIds();
         SoftHeap sh(0.5); // T=1
@@ -455,9 +408,7 @@ int main() {
         }
     }
 
-    // ================================================================
     //  EJEMPLO 8: Dijkstra paso a paso con Grafo Pequeño (ε = 0.5)
-    // ================================================================
     {
         Node::resetIds(); Item::resetIds();
         SoftHeap sh(0.5); // T=1

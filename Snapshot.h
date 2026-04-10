@@ -1,16 +1,3 @@
-/*
- * =============================================================================
- *  Snapshot.h - Captura y serialización del estado del Soft Heap
- * =============================================================================
- *  Proporciona funciones para:
- *    - Recorrer la estructura interna del SoftHeap (árboles, nodos, items)
- *    - Serializar el estado a JSON (formato NDJSON, una línea por snapshot)
- *    - Generar snapshots con metadatos para visualización
- *
- *  Este archivo es INDEPENDIENTE de la lógica del SoftHeap.
- *  Solo lee el estado público del heap (via getHead()).
- * =============================================================================
- */
 
 #ifndef SNAPSHOT_H
 #define SNAPSHOT_H
