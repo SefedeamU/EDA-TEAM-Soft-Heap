@@ -134,4 +134,4 @@ La salida se genera en formato NDJSON, una línea JSON por snapshot, que puede s
 
 ## Link del Drive:
 
-https://drive.google.com/file/d/16lQAjQHzLrVYjpx_-UKOJv2WRZWo7FV5/view?usp=sharing
+https://drive.google.com/drive/folders/1XoKNetoZFs4-1bRxmr8UjteFX7QN4pMY?usp=drive_link
